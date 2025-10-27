@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSINT Framework PL - Nowoczesna Wersja</title>
+    
+    <!-- Import Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Import czcionki Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Konfiguracja Tailwind i niestandardowe style -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    
+    <style>
+        /* Ukrycie domyślnego znacznika (trójkąta) w elemencie <summary> */
+        summary::-webkit-details-marker {
+            display: none;
+        }
+        summary {
+            list-style: none;
+        }
+        
+        /* Animacja obrotu dla ikony chevron */
+        details[open] summary .chevron {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 font-sans antialiased">
+
+    <div class="container mx-auto max-w-4xl p-4 md:p-8">
+
+        <!-- Nagłówek -->
+        <header class="mb-8 flex items-center gap-3">
+            <!-- Ikona SVG (np. celownik lub sieć) -->
+            <svg class="h-10 w-10 text-blue-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21.0001C21 15.4772 16.5228 11.0001 11 11.0001C5.47715 11.0001 1 15.4772 1 21.0001M16.0321 16.0321C16.0321 18.794 13.794 21.0321 11 21.0321C8.20597 21.0321 5.96788 18.794 5.96788 16.0321C5.96788 13.2702 8.20597 11.0321 11 11.0321C13.794 11.0321 16.0321 13.2702 16.0321 16.0321ZM11 13V6M11 6L9 8M11 6L13 8" />
+            </svg>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-100">
+                Nowoczesny OSINT Framework
+            </h1>
+        </header>
+
+        <!-- Pasek wyszukiwania -->
+        <div class="mb-8">
+            <label for="search-input" class="sr-only">Szukaj narzędzi</label>
+            <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <input type="text" id="search-input" 
+                       placeholder="Szukaj narzędzi (np. 'whois', 'e-mail')..."
+                       class="w-full p-4 pl-10 bg-gray-800 border border-gray-700 rounded-lg text-gray-200 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all">
+            </div>
+        </div>
+
+        <!-- Kontener na kategorie frameworka -->
+        <main id="framework-container" class="space-y-3">
+            <!-- Kategorie zostaną wygenerowane przez JavaScript -->
+            <p id="loading-placeholder" class="text-gray-400">Ładowanie narzędzi...</p>
+        </main>
+        
+        <!-- Stopka -->
+        <footer class="mt-12 text-center text-gray-500 text-sm">
+            <p>Inspirowane osintframework.pl. Stworzone jako nowoczesna demonstracja.</p>
+        </footer>
+
+    </div>
+
+    <!-- Logika JavaScript -->
+    <script>
+        // Dane frameworka (przykładowe, w rzeczywistości byłoby ich znacznie więcej)
+        const frameworkData = [
+            {
+                category: "Nazwa użytkownika",
+                tools: [
+                    { name: "KnowEm", url: "https://knowem.com/" },
+                    { name: "Namechk", url: "https://namechk.com/" },
+                    { name: "WhatsMyName.app", url: "https://whatsmyname.app/" },
+                    { name: "Sherlock", url: "https://github.com/sherlock-project/sherlock" }
+                ]
+            },
+            {
+                category: "Adres E-mail",
+                tools: [
+                    { name: "Hunter.io", url: "https://hunter.io/" },
+                    { name: "Have I Been Pwned", url: "https://haveibeenpwned.com/" },
+                    { name: "Epieos", url: "https://epieos.com/" },
+                    { name: "MailboxValidator", url: "https://www.mailboxvalidator.com/demo" }
+                ]
+            },
+            {
+                category: "Domena",
+                tools: [
+                    { name: "WHOIS Lookup", url: "https://www.whois.com/whois/" },
+                    { name: "DNS Dumpster", url: "https://dnsdumpster.com/" },
+                    { name: "SecurityTrails", url: "https://securitytrails.com/" },
+                    { name: "ViewDNS.info", url: "https://viewdns.info/" }
+                ]
+            },
+            {
+                category: "Adres IP",
+                tools: [
+                    { name: "Shodan", url: "https://www.shodan.io/" },
+                    { name: "Censys", url: "https://search.censys.io/" },
+                    { name: "IPinfo.io", url: "https://ipinfo.io/" },
+                    { name: "MaxMind GeoIP", url: "https://www.maxmind.com/en/geoip-demo" }
+                ]
+            },
+            {
+                category: "Obrazy i Wideo",
+                tools: [
+                    { name: "Wyszukiwarka obrazem Google", url: "https://images.google.com/" },
+                    { name: "TinEye", url: "https://tineye.com/" },
+                    { name: "Yandex Images", url: "https://yandex.com/images/" },
+                    { name: "YouTube DataViewer", url: "https://citizenevidence.amnestyusa.org/" }
+                ]
+            },
+            {
+                category: "Media społecznościowe",
+                tools: [
+                    { name: "TweetDeck", url: "https://tweetdeck.twitter.com/" },
+                    { name: "Social Blade", url: "https://socialblade.com/" },
+                    { name: "Wayback Machine", url: "https://archive.org/web/" }
+                ]
+            }
+        ];
+
+        // Ikony SVG używane w linkach
+        const externalLinkIcon = `
+            <svg class="w-4 h-4 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>`;
+
+        const chevronIcon = `
+            <svg class="chevron w-5 h-5 text-gray-400 transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>`;
+
+        /**
+         * Renderuje kategorie i narzędzia na stronie.
+         */
+        function renderFramework() {
+            const container = document.getElementById('framework-container');
+            const placeholder = document.getElementById('loading-placeholder');
+            
+            if (!container || !placeholder) return;
+            
+            // Wyczyść kontener (usuń "Ładowanie...")
+            container.innerHTML = '';
+
+            frameworkData.forEach(item => {
+                // Stwórz element <details> dla kategorii
+                const details = document.createElement('details');
+                details.className = 'bg-gray-800 rounded-lg overflow-hidden transition-all duration-300 data-category';
+                
+                // Stwórz element <summary> dla nagłówka kategorii
+                const summary = document.createElement('summary');
+                summary.className = 'p-4 flex justify-between items-center cursor-pointer hover:bg-gray-700 transition-colors';
+                summary.innerHTML = `
+                    <span class="text-lg font-semibold text-gray-100">${item.category}</span>
+                    ${chevronIcon}
+                `;
+                
+                // Stwórz listę <ul> dla narzędzi
+                const ul = document.createElement('ul');
+                ul.className = 'px-4 pb-4 pt-2 space-y-1';
+                
+                item.tools.forEach(tool => {
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.href = tool.url;
+                    a.textContent = tool.name;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.className = 'p-3 flex justify-between items-center text-blue-400 hover:text-blue-300 hover:bg-gray-700/50 rounded-md transition-all duration-150 data-tool';
+                    a.innerHTML = `
+                        <span>${tool.name}</span>
+                        ${externalLinkIcon}
+                    `;
+                    li.appendChild(a);
+                    ul.appendChild(li);
+                });
+
+                details.appendChild(summary);
+                details.appendChild(ul);
+                container.appendChild(details);
+            });
+        }
+
+        /**
+         * Obsługuje logikę wyszukiwania.
+         */
+        function handleSearch() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase().trim();
+            const categories = document.querySelectorAll('#framework-container details');
+
+            categories.forEach(category => {
+                const categoryName = category.querySelector('summary span').textContent.toLowerCase();
+                const tools = category.querySelectorAll('li');
+                let categoryHasVisibleTools = false;
+
+                // Przeszukaj narzędzia wewnątrz kategorii
+                tools.forEach(tool => {
+                    const toolLink = tool.querySelector('a');
+                    const toolName = toolLink.textContent.toLowerCase();
+                    
+                    if (toolName.includes(searchTerm)) {
+                        tool.style.display = 'list-item';
+                        categoryHasVisibleTools = true;
+                    } else {
+                        tool.style.display = 'none';
+                    }
+                });
+
+                // Pokaż lub ukryj całą kategorię
+                if (categoryHasVisibleTools || categoryName.includes(searchTerm)) {
+                    category.style.display = 'block';
+                    // Otwórz kategorię, jeśli wyszukiwanie jest aktywne i znaleziono dopasowania
+                    if (searchTerm) {
+                        category.open = true;
+                    }
+                } else {
+                    category.style.display = 'none';
+                }
+
+                // Zamknij wszystkie kategorie, jeśli wyszukiwanie jest puste
+                if (!searchTerm) {
+                    category.open = false;
+                }
+            });
+        }
+
+        // Inicjalizacja po załadowaniu DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFramework();
+            
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) {
+                searchInput.addEventListener('input', handleSearch);
+            }
+        });
+
+    </script>
+</body>
+</html>
